@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AmmoClass" format=3 uid="uid://duo0clc34kxpd"]
+
+[ext_resource type="Script" uid="uid://8cet6ecjg1e0" path="res://data/scripts/ammo.gd" id="1_umadw"]
+
+[resource]
+script = ExtResource("1_umadw")
+caliber_id = "762"
+metadata/_custom_type_script = "uid://8cet6ecjg1e0"

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CurrentWeaponData" format=3 uid="uid://uhbagq08s6ba"]
+
+[ext_resource type="Resource" uid="uid://duo0clc34kxpd" path="res://data/weapons/resources/762.tres" id="1_pjwvk"]
+[ext_resource type="Script" uid="uid://dhquhimy57kmp" path="res://data/scripts/weapon_data.gd" id="1_slrk5"]
+[ext_resource type="PackedScene" uid="uid://c410wm4tjydec" path="res://data/weapons/sniper.tscn" id="2_slrk5"]
+[ext_resource type="Script" uid="uid://sonacx4s36vb" path="res://data/scripts/current_weapon_data.gd" id="3_7xthf"]
+
+[sub_resource type="Resource" id="Resource_le4ht"]
+script = ExtResource("1_slrk5")
+weapon_name = "Sniper"
+weapon_scene = ExtResource("2_slrk5")
+weapon_type = 2
+ammo_type = ExtResource("1_pjwvk")
+max_ammo = 10
+rounds_per_minute = 50
+recoil = Vector3(1, 1, 1)
+aim_recoil = Vector3(0.5, 0.5, 0.5)
+custom_fov = 10
+reload_type = 2
+full_auto = false
+metadata/_custom_type_script = "uid://dhquhimy57kmp"
+
+[resource]
+script = ExtResource("3_7xthf")
+data = SubResource("Resource_le4ht")
+metadata/_custom_type_script = "uid://sonacx4s36vb"

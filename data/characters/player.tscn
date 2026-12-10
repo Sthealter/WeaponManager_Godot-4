@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://bfreb1ce17wy6"]
+
+[ext_resource type="Script" uid="uid://0mdqpkkgxip3" path="res://data/scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://bcn0l35jtc1op" path="res://data/scripts/weapon_manager.gd" id="2_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://cpca486x6fefa" path="res://data/models/first_person_body.glb" id="3_i3pqv"]
+[ext_resource type="Script" uid="uid://c0i74vhwxvmjg" path="res://data/scripts/reticle.gd" id="4_hqtel"]
+[ext_resource type="Script" uid="uid://b0bdjvc4gcny6" path="res://INVENTORY_MODULE/PLAYER_INVENTORY.gd" id="5_ag6a0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i5arm"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wc5p8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_i3pqv"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_2hs0m"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i3pqv"]
+animation = &"aim_pistol"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sweqy"]
+animation = &"aim_rifle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hqtel"]
+animation = &"rest"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_sweqy"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2hs0m"]
+graph_offset = Vector2(-133.61926, 284.45425)
+nodes/output/position = Vector2(853.3333, 293.33334)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_hqtel")
+nodes/Animation/position = Vector2(26.666666, 80)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_i3pqv")
+"nodes/Animation 2/position" = Vector2(26.666666, 373.33334)
+nodes/IdleHold/node = SubResource("AnimationNodeBlend2_sweqy")
+nodes/IdleHold/position = Vector2(560, 266.66666)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_sweqy")
+"nodes/Animation 3/position" = Vector2(26.666666, 693.3333)
+nodes/Aim/node = SubResource("AnimationNodeBlend2_2hs0m")
+nodes/Aim/position = Vector2(293.33334, 346.66666)
+node_connections = [&"output", 0, &"IdleHold", &"IdleHold", 0, &"Animation", &"IdleHold", 1, &"Aim", &"Aim", 0, &"Animation 2", &"Aim", 1, &"Animation 3"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1807673220 node_paths=PackedStringArray("camera", "weapon_manager")]
+script = ExtResource("1_onrkg")
+camera = NodePath("CameraPivot/Camera3D")
+weapon_manager = NodePath("WeaponManager")
+
+[node name="WeaponManager" type="Node3D" parent="." unique_id=1314842655 node_paths=PackedStringArray("weapon_holder", "raycast", "inv", "head", "cam", "rig")]
+script = ExtResource("2_i3pqv")
+weapon_holder = NodePath("../CameraPivot/Camera3D/WeaponHolder")
+raycast = NodePath("../CameraPivot/Camera3D/RayCast3D")
+inv = NodePath("../Inventory")
+head = NodePath("../CameraPivot")
+cam = NodePath("../CameraPivot/Camera3D")
+rig = NodePath("../CameraPivot/Camera3D/first_person_body")
+metadata/_custom_type_script = "uid://bcn0l35jtc1op"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=645231606]
+shape = SubResource("CapsuleShape3D_i5arm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=727002774]
+mesh = SubResource("CapsuleMesh_wc5p8")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1069301336]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=869104637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5042238, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraPivot/Camera3D" unique_id=1278981618]
+target_position = Vector3(0, 0.1, -500)
+
+[node name="WeaponHolder" type="Node3D" parent="CameraPivot/Camera3D" unique_id=132086746]
+transform = Transform3D(1, 1.3038516e-08, 1.8044375e-09, 7.450581e-09, 1, 5.5879354e-09, -3.3993274e-08, -9.313226e-10, 1.0000005, 0.40000004, -0.3915843, -1.5369433)
+
+[node name="first_person_body" parent="CameraPivot/Camera3D" unique_id=320655779 instance=ExtResource("3_i3pqv")]
+transform = Transform3D(-2.73, 0, -4.1221855e-07, 0, 2.73, 0, 4.1221855e-07, 0, -2.73, 0, 0, 0)
+
+[node name="Skeleton3D" parent="CameraPivot/Camera3D/first_person_body/Rig" parent_id_path=PackedInt32Array(320655779, 833858414) index="0" unique_id=816538137]
+bones/2/rotation = Quaternion(0.5977768, -0.37679896, -0.59966874, 0.37561014)
+bones/6/rotation = Quaternion(0.41035104, 0.37273908, 0.55959475, 0.6160613)
+bones/7/rotation = Quaternion(0.32207868, 0.012152203, -0.040734474, 0.94575816)
+bones/8/rotation = Quaternion(-0.13896097, 0.05393626, 0.009022616, 0.9887868)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="CameraPivot/Camera3D/first_person_body/Rig/Skeleton3D" index="1" unique_id=1903768480]
+transform = Transform3D(-0.99828666, -0.05114434, -0.028413326, -0.0278363, -0.011960208, 0.99954057, -0.051460568, 0.9986194, 0.010515854, -0.8214269, -0.11657533, 2.2260492)
+bone_name = "hand_R"
+bone_idx = 8
+
+[node name="HUD" type="Control" parent="." unique_id=1361692607]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Reticle" type="CenterContainer" parent="HUD" unique_id=1592086747]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_hqtel")
+
+[node name="Line2D" type="Line2D" parent="HUD/Reticle" unique_id=652208537]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=1183271239]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -138.0
+offset_top = -68.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="FiringMode" type="Label" parent="HUD/VBoxContainer" unique_id=1145962452]
+layout_mode = 2
+text = "Single"
+label_settings = SubResource("LabelSettings_i3pqv")
+horizontal_alignment = 2
+
+[node name="Ammo" type="Label" parent="HUD/VBoxContainer" unique_id=1927696450]
+layout_mode = 2
+text = "30/30"
+label_settings = SubResource("LabelSettings_i3pqv")
+horizontal_alignment = 2
+
+[node name="Reserves" type="Label" parent="HUD/VBoxContainer" unique_id=1629591057]
+layout_mode = 2
+text = "300"
+label_settings = SubResource("LabelSettings_i3pqv")
+horizontal_alignment = 2
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1486998043]
+root_node = NodePath("../CameraPivot/Camera3D/first_person_body")
+tree_root = SubResource("AnimationNodeBlendTree_2hs0m")
+anim_player = NodePath("../CameraPivot/Camera3D/first_person_body/AnimationPlayer")
+parameters/IdleHold/blend_amount = 1.0
+parameters/Aim/blend_amount = 0.0
+
+[node name="Inventory" type="Node" parent="." unique_id=1658720050]
+script = ExtResource("5_ag6a0")
+metadata/_custom_type_script = "uid://b0bdjvc4gcny6"
+
+[editable path="CameraPivot/Camera3D/first_person_body"]

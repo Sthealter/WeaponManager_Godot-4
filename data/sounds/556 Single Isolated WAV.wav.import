@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bt8ikm31qeukn"
+path="res://.godot/imported/556 Single Isolated WAV.wav-838babaf855c63d536c5f9645d05c459.sample"
+
+[deps]
+
+source_file="res://data/sounds/556 Single Isolated WAV.wav"
+dest_files=["res://.godot/imported/556 Single Isolated WAV.wav-838babaf855c63d536c5f9645d05c459.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

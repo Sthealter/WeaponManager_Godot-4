@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://b3ygqlok08ky0"]
+
+[sub_resource type="Animation" id="Animation_flmug"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Ejector:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.045681, 0.018515008, -0.222229)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Rack:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.09260619, -0.9201503)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Shell:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.0575032, -0.36446083)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dpbxh"]
+resource_name = "close"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Ejector:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.045681, 0.018515008, 0.114085495), Vector3(0.045681, 0.018515008, -0.222229)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -0.2046224), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_s82ej"]
+resource_name = "fire"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Ejector:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.10000001, 0.20000002),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.045681, 0.018515008, -0.222229), Vector3(0.045681, 0.018515008, 0.114085495), Vector3(0.045681, 0.018515008, -0.222229)]
+}
+
+[sub_resource type="Animation" id="Animation_ev3wh"]
+resource_name = "open"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Ejector:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.10000001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.045681, 0.018515008, -0.222229), Vector3(0.045681, 0.018515008, 0.114085495)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.2046224)]
+}
+
+[sub_resource type="Animation" id="Animation_4ypwx"]
+resource_name = "rack"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Rack:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.09807161, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.09260619, -0.9201503), Vector3(0, -0.09260619, -0.61416054), Vector3(0, -0.09260619, -0.9201503)]
+}
+
+[sub_resource type="Animation" id="Animation_56or1"]
+resource_name = "reload_projectile"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model/Shell:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Model/Shell:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.0575032, -0.36446083), Vector3(0, -0.020249605, -0.36446083)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_56or1"]
+_data = {
+&"RESET": SubResource("Animation_flmug"),
+&"close": SubResource("Animation_dpbxh"),
+&"fire": SubResource("Animation_s82ej"),
+&"open": SubResource("Animation_ev3wh"),
+&"rack": SubResource("Animation_4ypwx"),
+&"reload_projectile": SubResource("Animation_56or1")
+}
+
+[node name="Weapon1" type="Node3D" unique_id=1238230622]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=724007833]
+libraries/ = SubResource("AnimationLibrary_56or1")
+
+[node name="Model" type="Node3D" parent="." unique_id=302511864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17860508, -0.39803421)
+
+[node name="Body" type="CSGBox3D" parent="Model" unique_id=1896047790]
+transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, -0.0018676762, 0)
+size = Vector3(1, 2.1379395, 1)
+
+[node name="Ejector" type="CSGBox3D" parent="Model" unique_id=667374585]
+transform = Transform3D(0.08677563, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0.045681, 0.018515008, -0.222229)
+size = Vector3(1, 0.6859741, 0.15637207)
+
+[node name="Grip" type="CSGBox3D" parent="Model" unique_id=1328625776]
+transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, -0.25881797, 0.4031067)
+size = Vector3(1, 3.151001, 0.11651611)
+
+[node name="Shell" type="CSGBox3D" parent="Model" unique_id=4629383]
+transform = Transform3D(0.09999996, 0, 0, 0, -4.371137e-09, -0.99999994, 0, 0.099999964, -4.371139e-08, 0, -1.0575032, -0.36446083)
+visible = false
+size = Vector3(1, 3.151001, 0.11651611)
+
+[node name="Handguard" type="CSGBox3D" parent="Model" unique_id=2050401406]
+transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, -0.0018676762, -1)
+size = Vector3(1, 2.1379395, 1)
+
+[node name="Rack" type="CSGBox3D" parent="Model" unique_id=611617362]
+transform = Transform3D(0.1957017, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, -0.09260619, -0.9201503)
+size = Vector3(1, 2.1379395, 1)
+
+[node name="Barrel" type="CSGBox3D" parent="Model" unique_id=1081697202]
+transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.034472644, -2)
+size = Vector3(1, 0.5996094, 1)
+
+[node name="Buttstock" type="CSGBox3D" parent="Model" unique_id=228383103]
+transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="Buttstock2" type="CSGBox3D" parent="Model" unique_id=291222877]
+transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, -0.15502924, 1.2827148)
+size = Vector3(1, 4.100586, 0.4345703)
+
+[node name="SightCenter" type="Node3D" parent="." unique_id=577873651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3339179, 0)

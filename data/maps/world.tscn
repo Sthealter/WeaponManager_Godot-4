@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://coooaf2hn61wd"]
+
+[ext_resource type="PackedScene" uid="uid://bfreb1ce17wy6" path="res://data/characters/player.tscn" id="1_kst4n"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_noarx"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_a0tk4"]
+sky_material = SubResource("ProceduralSkyMaterial_noarx")
+
+[sub_resource type="Environment" id="Environment_r3fl7"]
+background_mode = 2
+sky = SubResource("Sky_a0tk4")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jka67"]
+albedo_color = Color(0, 0.2560489, 0.11730004, 1)
+metallic = 0.2
+
+[node name="World" type="Node3D" unique_id=165763246]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=778630871]
+environment = SubResource("Environment_r3fl7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1252178766]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1927127322]
+transform = Transform3D(1, 0, 0, 0, 0.5275316, 0, 0, 0, 1, 0, 0, 0)
+use_collision = true
+size = Vector3(10, 0.1, 10)
+material = SubResource("StandardMaterial3D_jka67")
+
+[node name="Player" parent="." unique_id=1807673220 instance=ExtResource("1_kst4n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
