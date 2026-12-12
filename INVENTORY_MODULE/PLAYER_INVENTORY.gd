@@ -31,7 +31,7 @@ func get_ammo_count(ammo_type: AmmoClass) -> int:
 	if !ammo_type:
 		printerr("AmmoClass not found: " + str(ammo_type))
 		return 0
-	if !ammo_inv.find_key(ammo_type.caliber_id): register_ammo(ammo_type)
+	if !ammo_inv.has(ammo_type.caliber_id): register_ammo(ammo_type)
 	return ammo_inv[ammo_type.caliber_id]
 
 func set_ammo_count(ammo_type: AmmoClass, amount: int) -> void:
