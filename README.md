@@ -21,5 +21,5 @@ Later i will add a document teaching every ins and outs of the code.
   - More fleshed out ammunition system.
 
 ## Credits
-Sounds from: https://f8studios.itch.io/snakes-authentic-gun-sounds.
-Some code where taken from youtube tutorials, i will update later.
+Sounds from: https://f8studios.itch.io/snakes-authentic-gun-sounds.\ 
+Some code were taken from youtube tutorials, i will update later.
