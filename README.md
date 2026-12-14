@@ -21,5 +21,5 @@ Later i will add a document teaching every ins and outs of the code.
   - More fleshed out ammunition system.
 
 ## Credits
-Sounds from F8 Studios. https://f8studios.itch.io/
-Some code were taken from youtube tutorials, i will update later.
+ - Sounds from F8 Studios. https://f8studios.itch.io/
+ - Acespectre recoil code. https://github.com/AceSpectre/GodotProceduralRecoil
