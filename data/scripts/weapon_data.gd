@@ -40,6 +40,7 @@ enum WEAPON_TYPES {
 @export var ammo_type: AmmoClass ## The type of ammo this weapon uses.
 @export var max_ammo: int = 30 ## Max amount of ammo this weapon magazine can hold, will be replaced in the future to a method to allow custom types of magazines.
 @export var rounds_per_minute: int = 300 ## How fast the weapon fires.
+@export var burst_count: int = 3 ## Amount of bullets fired on burst mode. Only used if burst_fire is TRUE.
 @export var spread: int = 5 ## Affects only shotguns. How far a projectile can spread far from the center when firing a shotgun.
 @export var recoil: Vector3 ## How much the camera rotates, X controls vertical movement, Y controls horizontal movement and Z controls how much the camera rotates (titls), higher values means more movement/rotation
 @export var aim_recoil: Vector3 ## How much the camera rotates when the player is aiming, X controls vertical movement, Y controls horizontal movement and Z controls how much the camera rotates (titls), higher values means more movement/rotation

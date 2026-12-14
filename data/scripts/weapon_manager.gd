@@ -4,7 +4,7 @@ class_name WeaponManager extends Node3D
 @export_group("Mandatory")
 @export var weapon_holder: Node3D ## Which node will be responsible to hold the weapon model and render it.[br][br][color=red][b]CAUTION[/b][/color]: THE NODE CAN'T HAVE ANY CHILDREN.
 @export var raycast: RayCast3D ## Raycast from wich we will check for collisions and call apropiate methods.
-@export var inv: Inventory
+@export var inv: Inventory ## Inventory node to check for ammunition.
 # Those options are optional and should only be given a value if the current user is a Player.
 @export_group("Player only") 
 @export var head: Node3D ## The node which holds the camera.
@@ -15,14 +15,16 @@ signal playing_anim(anim_name: String)
 signal weapon_changed(new_weapon: CurrentWeaponData)
 signal aiming(aim: bool)
 
-# Replace DEFAULT_PLAYER_FOV with some singleton holding player configs 
+# How fast the weapon transition from aiming-not aiming.
 const ADS_SPEED: int = 10
+# Replace DEFAULT_PLAYER_FOV with some singleton holding player configs 
 const DEFAULT_PLAYER_FOV: int = 75
 
 var rof_timer: Timer
 var audio_player: AudioStreamPlayer3D
-var particles: CPUParticles3D
+# Reference to the current equipped weapon.
 var current_weapon: CurrentWeaponData
+# Direct reference to the WeaponData from current_weapon to reduce code lenght.
 var data: WeaponData
 
 var current_rotation: Vector3
@@ -42,6 +44,7 @@ var can_shoot: bool    = true
 func _ready() -> void:
 	def_wpn_pos = weapon_holder.position
 	
+	# Creates a Timer and AudioStreamPlayer3D as child. Used for weapon RoF and sound playing.
 	rof_timer = Timer.new()
 	add_child(rof_timer)
 	audio_player = AudioStreamPlayer3D.new()
@@ -49,7 +52,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if trigger_down:
-		if current_weapon.firing_mode == data.FIRING_MODES.BURST: fire(3)
+		if current_weapon.firing_mode == data.FIRING_MODES.BURST: fire(data.burst_count)
 		else: fire()
 		if current_weapon.firing_mode != data.FIRING_MODES.AUTO: trigger_down = false
 	
