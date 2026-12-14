@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://dhquhimy57kmp" path="res://data/scripts/weapon_data.gd" id="1_fbqpg"]
 [ext_resource type="Resource" uid="uid://dhtydrcmn8sv0" path="res://data/weapons/resources/12g.tres" id="1_whh7f"]
 [ext_resource type="PackedScene" uid="uid://b3ygqlok08ky0" path="res://data/weapons/shotgun.tscn" id="2_fbqpg"]
+[ext_resource type="AudioStream" uid="uid://bv0u3dkc7jrgc" path="res://data/sounds/20 Gauge Single Isolated.wav" id="2_sfecx"]
 [ext_resource type="Script" uid="uid://sonacx4s36vb" path="res://data/scripts/current_weapon_data.gd" id="3_jwyrn"]
 
 [sub_resource type="Resource" id="Resource_le4ht"]
 script = ExtResource("1_fbqpg")
 weapon_name = "Shotgun"
 weapon_scene = ExtResource("2_fbqpg")
+weapon_type = 3
+firing_sound = ExtResource("2_sfecx")
 ammo_type = ExtResource("1_whh7f")
 max_ammo = 7
 recoil = Vector3(0.7, 0.7, 0)

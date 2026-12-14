@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://duo0clc34kxpd" path="res://data/weapons/resources/762.tres" id="1_pjwvk"]
 [ext_resource type="Script" uid="uid://dhquhimy57kmp" path="res://data/scripts/weapon_data.gd" id="1_slrk5"]
+[ext_resource type="AudioStream" uid="uid://bswgr8h2frkhf" path="res://data/sounds/762x39 Single Isolated WAV.wav" id="2_1gbv1"]
 [ext_resource type="PackedScene" uid="uid://c410wm4tjydec" path="res://data/weapons/sniper.tscn" id="2_slrk5"]
 [ext_resource type="Script" uid="uid://sonacx4s36vb" path="res://data/scripts/current_weapon_data.gd" id="3_7xthf"]
 
@@ -10,6 +11,7 @@ script = ExtResource("1_slrk5")
 weapon_name = "Sniper"
 weapon_scene = ExtResource("2_slrk5")
 weapon_type = 2
+firing_sound = ExtResource("2_1gbv1")
 ammo_type = ExtResource("1_pjwvk")
 max_ammo = 10
 rounds_per_minute = 50

@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="CurrentWeaponData" format=3 uid="uid://c8iqufe54yesl"]
 
+[ext_resource type="AudioStream" uid="uid://dps0lsustq6c7" path="res://data/sounds/762x54r Single Isolated WAV.wav" id="1_21xww"]
 [ext_resource type="Script" uid="uid://dhquhimy57kmp" path="res://data/scripts/weapon_data.gd" id="1_71273"]
+[ext_resource type="Resource" uid="uid://duo0clc34kxpd" path="res://data/weapons/resources/762.tres" id="1_c5mma"]
 [ext_resource type="PackedScene" uid="uid://dpu7q5ym4bu4a" path="res://data/weapons/revolver.tscn" id="2_71273"]
 [ext_resource type="Script" uid="uid://sonacx4s36vb" path="res://data/scripts/current_weapon_data.gd" id="3_8wqdd"]
 
@@ -9,6 +11,8 @@ script = ExtResource("1_71273")
 weapon_name = "Revolver"
 weapon_scene = ExtResource("2_71273")
 weapon_type = 0
+firing_sound = ExtResource("1_21xww")
+ammo_type = ExtResource("1_c5mma")
 max_ammo = 6
 rounds_per_minute = 150
 recoil = Vector3(1, 1, 0)
